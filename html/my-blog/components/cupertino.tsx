@@ -31,29 +31,6 @@ export function CupertinoButton({
   );
 }
 
-export function CupertinoCard({
-  href,
-  children,
-  className = "",
-  external = false,
-}: CupertinoLinkProps) {
-  const classes = `cupertino-card ${className}`.trim();
-
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
-        {children}
-      </a>
-    );
-  }
-
-  return (
-    <Link href={href} className={classes}>
-      {children}
-    </Link>
-  );
-}
-
 export function CupertinoSection({
   children,
   className = "",

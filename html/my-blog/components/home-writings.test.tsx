@@ -20,17 +20,24 @@ describe("HomeWritings", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("lets a single featured post occupy the layout", () => {
-    const { container } = render(<HomeWritings posts={posts.slice(0, 1)} />);
+  it("links directly to a single post with its date and reading time", () => {
+    render(<HomeWritings posts={posts.slice(0, 1)} />);
+    const entry = screen.getByRole("link");
+    expect(entry).toHaveAttribute("href", "/article/post-1");
+    expect(entry).toHaveTextContent("Post 1");
+    expect(entry).toHaveTextContent("2026.07.26");
+    expect(entry).toHaveTextContent("2 分钟");
+    expect(entry).toHaveClass("home-entry");
+    expect(entry.querySelector("img")).toBeNull();
+  });
 
-    expect(container.querySelector(".home-writings-layout")).toHaveClass(
-      "home-writings-layout--single",
-    );
-    expect(screen.getByRole("link", { name: /Post 1/ })).toHaveAttribute(
-      "href",
-      "/article/post-1",
-    );
-    expect(screen.getByRole("link", { name: /View all writings/ })).toBeVisible();
+  it("uses a single featured card when the only post has a cover", () => {
+    render(<HomeWritings posts={[{ ...posts[0], cover: "/photos/cover.webp" }]} />);
+    const entry = screen.getByRole("link");
+    expect(entry).toHaveClass("home-featured-post--single");
+    expect(entry).toHaveAttribute("href", "/article/post-1");
+    expect(entry.querySelector("img")).toBeInTheDocument();
+    expect(entry).toHaveTextContent("Excerpt 1");
   });
 
   it("renders one compact row when there are two posts", () => {

@@ -74,7 +74,10 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
   const [activeMobileHeading, setActiveMobileHeading] = useState("");
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => setSearchOpen(false));
+    const frame = requestAnimationFrame(() => {
+      setSearchOpen(false);
+      setMobileOpen(false);
+    });
     return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
@@ -139,6 +142,11 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
 
   useEffect(() => {
     if (!mobileOpen) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -146,6 +154,7 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
     };

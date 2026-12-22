@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { CupertinoSection } from "@/components/cupertino";
 import PageIntro from "@/components/page-intro";
 import HomeWritings from "@/components/home-writings";
@@ -17,27 +15,14 @@ export default function HomePage({
   repositories: GitHubRepository[];
   recentPosts: PostData[];
 }) {
-  const latest = recentPosts[0];
-
   return (
     <div className="cupertino-page">
       <PageIntro title="Miunerofrade" subtitle="写点代码，记点想法，不定时悲伤。" />
 
-      {latest && (
+      {recentPosts.length > 0 && (
         <CupertinoSection className="home-latest">
           <h2>最近写下</h2>
-          {recentPosts.length === 1 ? (
-            <Link className="home-entry" href={`/article/${latest.slug}`}>
-              <div>
-                <h3>{latest.title}</h3>
-                <time dateTime={latest.date}>{latest.date.replaceAll("-", ".")}</time>
-                {latest.readTime && <span>　·　{latest.readTime.replace(" min read", " 分钟")}</span>}
-              </div>
-              <ArrowRight aria-hidden="true" size={32} />
-            </Link>
-          ) : (
-            <HomeWritings posts={recentPosts} />
-          )}
+          <HomeWritings posts={recentPosts} />
         </CupertinoSection>
       )}
 

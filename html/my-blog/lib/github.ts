@@ -1,3 +1,5 @@
+import { siteConfig } from "./site-config";
+
 export interface GitHubRepository {
   id: number;
   name: string;
@@ -69,4 +71,3 @@ export async function getRecentRepositories(): Promise<GitHubRepository[]> {
     return [];
   }
 }
-import { siteConfig } from "./site-config";
