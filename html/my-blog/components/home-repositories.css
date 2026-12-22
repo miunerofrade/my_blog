@@ -4,7 +4,6 @@
 }
 
 .home-repository-featured {
-  --hover-origin: 50%;
   --repository-accent: var(--accent-color);
   position: relative;
   min-width: 0;
@@ -13,7 +12,6 @@
   align-items: end;
   gap: clamp(2rem, 6vw, 5rem);
   padding: var(--space-4) 0 calc(var(--space-4) + var(--space-1));
-  overflow: hidden;
   color: var(--text-color);
   background: transparent;
   text-decoration: none;
@@ -57,11 +55,11 @@
   flex: none;
   margin-top: 0.35rem;
   color: var(--accent-color);
-  transform: translate(-0.2rem, 0.2rem);
-  transition: transform 220ms ease;
+  transform: translate(-2px, 2px);
+  transition: transform 150ms ease;
 }
 
-.home-repository-featured:hover .home-repository-featured-heading svg {
+.home-repository-featured:is(:hover, :focus-visible) .home-repository-featured-heading svg {
   transform: translate(0, 0);
 }
 
@@ -115,7 +113,6 @@
 }
 
 .home-repository-compact {
-  --hover-origin: 50%;
   --repository-accent: var(--accent-color);
   position: relative;
   min-width: 0;
@@ -150,7 +147,7 @@
   font-weight: 700;
   line-height: 1.625rem;
   letter-spacing: 0;
-  transition: color 220ms ease;
+  transition: color 150ms ease;
 }
 
 .home-repository-compact-heading svg {
@@ -158,17 +155,17 @@
   margin-top: 0.15rem;
   color: var(--accent-color);
   opacity: 0;
-  transform: translateX(-0.4rem);
-  transition: opacity 220ms ease, transform 220ms ease;
+  transform: translate(-2px, 2px);
+  transition: opacity 150ms ease, transform 150ms ease;
 }
 
-.home-repository-compact:hover .home-repository-compact-heading h3 {
+.home-repository-compact:is(:hover, :focus-visible) .home-repository-compact-heading h3 {
   color: var(--accent-color);
 }
 
-.home-repository-compact:hover .home-repository-compact-heading svg {
+.home-repository-compact:is(:hover, :focus-visible) .home-repository-compact-heading svg {
   opacity: 1;
-  transform: translateX(0);
+  transform: translate(0, 0);
 }
 
 .home-repository-compact-description {
@@ -198,24 +195,6 @@
   background: var(--border-color);
 }
 
-.home-repository-divider::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: var(--divider-highlight-size);
-  content: "";
-  background: var(--accent-color);
-  transform: scaleX(0);
-  transform-origin: var(--hover-origin) center;
-  transition: transform 500ms ease;
-}
-
-.home-repository-featured:hover .home-repository-divider::after,
-.home-repository-compact:hover .home-repository-divider::after {
-  transform: scaleX(1);
-}
-
 @media (max-width: 700px) {
   .home-repository-featured,
   .home-repository-compact {
@@ -242,8 +221,7 @@
 @media (prefers-reduced-motion: reduce) {
   .home-repository-featured-heading svg,
   .home-repository-compact-heading h3,
-  .home-repository-compact-heading svg,
-  .home-repository-divider::after {
+  .home-repository-compact-heading svg {
     transition: none;
   }
 }

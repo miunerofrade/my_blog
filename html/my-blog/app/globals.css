@@ -130,7 +130,6 @@ code {
   --surface-hover-color: #fafaf8;
   --border-color: rgb(29 29 31 / 12%);
   --divider-size: 1px;
-  --divider-highlight-size: 2px;
   --mermaid-background: transparent;
   --mermaid-main-background: #3b3245;
   --mermaid-primary-color: #3b3245;
@@ -580,26 +579,30 @@ body {
   text-decoration: none;
 }
 
-.cupertino-card::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: var(--divider-highlight-size);
-  background: var(--cupertino-tint);
-  transform: scaleX(0);
-  transform-origin: var(--hover-origin, 50%) center;
-  transition: transform 500ms ease;
+.post-row {
+  padding-block: var(--space-1) var(--space-2);
 }
 
-.cupertino-card:hover {
-  border-color: var(--cupertino-separator);
-  box-shadow: none;
-}
+:is(.post-row, .home-entry, .home-compact-post, .home-repository-featured, .home-repository-compact, .cupertino-card) {
+  position: relative;
+  isolation: isolate;
 
-.cupertino-card:hover::after {
-  transform: scaleX(1);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 2px calc(-1 * var(--space-1));
+    z-index: -1;
+    border-radius: var(--radius-button);
+    background: color-mix(in srgb, var(--accent-color) 6%, transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:is(:hover, :focus-visible)::before { opacity: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::before { transition: opacity 150ms ease; }
+  }
 }
 
 .cupertino-card-copy {
@@ -672,9 +675,29 @@ body {
 .cupertino-button-link {
   min-height: 2.75rem;
   gap: var(--space-1);
-  border-color: transparent;
-  background: transparent;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--border-color);
+  background: var(--cupertino-surface-solid);
+  color: var(--text-color);
+  font-size: 0.875rem;
   box-shadow: none;
+}
+
+.cupertino-button-link svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--accent-color);
+}
+
+.cupertino-button-link:is(:hover, :focus-visible) {
+  border-color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 7%, var(--cupertino-surface-solid));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cupertino-button-link svg { transition: transform 150ms ease; }
+  .cupertino-button-link:is(:hover, :focus-visible) svg { transform: translateX(2px); }
+  .cupertino-button-link[target="_blank"]:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
 }
 
 /* Article index and article detail share one coordinate system. */

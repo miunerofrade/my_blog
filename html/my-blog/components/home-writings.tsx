@@ -9,13 +9,6 @@ import PostCardVisual, {
   getPostCardStyle,
 } from "@/components/post-card-visual";
 import type { PostData } from "@/lib/posts";
-import type { PointerEvent } from "react";
-
-function updateHighlightOrigin(event: PointerEvent<HTMLElement>) {
-  const bounds = event.currentTarget.getBoundingClientRect();
-  const position = ((event.clientX - bounds.left) / bounds.width) * 100;
-  event.currentTarget.style.setProperty("--hover-origin", `${position}%`);
-}
 
 function FeaturedPost({ post }: { post: PostData }) {
   return (
@@ -45,8 +38,6 @@ function CompactPost({ post }: { post: PostData }) {
     <Link
       href={`/article/${post.slug}`}
       className="home-compact-post group"
-      onPointerEnter={updateHighlightOrigin}
-      onPointerMove={updateHighlightOrigin}
     >
       <span className="home-compact-date">
         <time dateTime={post.date}>{post.date}</time>

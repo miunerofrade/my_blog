@@ -11,7 +11,7 @@ import {
 import { CupertinoButton } from "@/components/cupertino";
 import type { GitHubRepository } from "@/lib/github";
 import { siteConfig } from "@/lib/site-config";
-import type { CSSProperties, PointerEvent } from "react";
+import type { CSSProperties } from "react";
 
 const languageColors: Record<string, string> = {
   Python: "#3572a5",
@@ -23,7 +23,6 @@ const languageColors: Record<string, string> = {
 
 type RepositoryStyle = CSSProperties & {
   "--repository-accent": string;
-  "--hover-origin"?: string;
 };
 
 function formatRepositoryDate(value: string) {
@@ -36,19 +35,11 @@ function formatRepositoryDate(value: string) {
 
 function getRepositoryStyle(
   repository: GitHubRepository,
-  includeHoverOrigin = false,
 ): RepositoryStyle {
   return {
     "--repository-accent":
       languageColors[repository.language ?? ""] ?? "var(--accent-color)",
-    ...(includeHoverOrigin ? { "--hover-origin": "50%" } : {}),
   };
-}
-
-function updateHighlightOrigin(event: PointerEvent<HTMLElement>) {
-  const bounds = event.currentTarget.getBoundingClientRect();
-  const position = ((event.clientX - bounds.left) / bounds.width) * 100;
-  event.currentTarget.style.setProperty("--hover-origin", `${position}%`);
 }
 
 function RepositoryMetadata({
@@ -100,9 +91,7 @@ function FeaturedRepository({
       target="_blank"
       rel="noopener noreferrer"
       className="home-repository-featured group"
-      style={getRepositoryStyle(repository, true)}
-      onPointerEnter={updateHighlightOrigin}
-      onPointerMove={updateHighlightOrigin}
+      style={getRepositoryStyle(repository)}
     >
       <span className="home-repository-featured-copy">
         <span className="home-repository-label">Featured</span>
@@ -133,9 +122,7 @@ function CompactRepository({
       target="_blank"
       rel="noopener noreferrer"
       className="home-repository-compact group"
-      style={getRepositoryStyle(repository, true)}
-      onPointerEnter={updateHighlightOrigin}
-      onPointerMove={updateHighlightOrigin}
+      style={getRepositoryStyle(repository)}
     >
       <span className="home-repository-compact-copy">
         <span className="home-repository-compact-heading">
