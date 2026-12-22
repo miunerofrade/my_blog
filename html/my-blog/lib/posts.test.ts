@@ -8,11 +8,14 @@ import {
 } from "./posts";
 
 describe("post slugs", () => {
-  it("decodes a URL-encoded Chinese slug before reading the post", () => {
-    const encodedSlug = encodeURIComponent("AI时代的自主权");
+  it("decodes a URL-encoded Chinese slug", () => {
+    const encodedSlug = encodeURIComponent("示例文章");
 
-    expect(decodePostSlug(encodedSlug)).toBe("AI时代的自主权");
-    expect(getPostData(encodedSlug).slug).toBe("AI时代的自主权");
+    expect(decodePostSlug(encodedSlug)).toBe("示例文章");
+  });
+
+  it("reads a post using its decoded file name", () => {
+    expect(getPostData("finally%2Dbuilt-the-blog").slug).toBe("finally-built-the-blog");
   });
 
   it.each(["../secret", "..%2Fsecret", "%2E%2E%5Csecret"])(

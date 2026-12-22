@@ -13,6 +13,8 @@ import MarkdownRenderer from "@/components/markdown-renderer";
 import ArticleTheme from "@/components/article-theme";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const posts = getAllPostSlugs();
   return posts.map((post) => ({
