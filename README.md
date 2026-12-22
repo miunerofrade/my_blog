@@ -39,6 +39,35 @@ corepack pnpm lint
 
 博客文章存放在 `html/my-blog/content/posts`，添加 Markdown 文件即可新增文章。
 
+## 写一条「阵雨」
+
+[查看阵雨](https://miunerofrade.com/rain) · [直接在 GitHub 编辑](https://github.com/miunerofrade/my_blog/edit/main/html/my-blog/content/rain.md)
+
+纯文字只需修改 [rain.md](html/my-blog/content/rain.md)。在文件开头的说明注释结束标记 `-->` 下方添加内容，每条以 `## 年-月-日 时:分` 开头，下一行写正文。日期、时间补足两位，使用 24 小时制。可以在末尾追加，例如
+
+```md
+## 2026-12-22 19:30
+下雨了，刚好在家。
+
+## 2026-12-22 20:15
+雨停了。
+窗台上还有一小片水。
+```
+
+- 支持换行、加粗、链接和图片。每行开头的 `## ` 专门用来分隔条目。时间按填写的值显示，最新在上。未来时间也会立即公开。
+- 网页编辑后点 **Commit changes**，提交到 `main`。Vercel 部署成功后刷新页面即可。用 GitHub 网页写过内容后，本地继续写之前先运行 `git pull --ff-only`。
+- 本地预览可按上面的步骤启动开发服务器，打开 <http://localhost:3000/rain>。在仓库根目录发布纯文字的命令如下。
+
+```sh
+git add html/my-blog/content/rain.md
+git commit -m "更新阵雨"
+git push origin main
+```
+
+本地照片放进 `html/my-blog/public/rain/`，正文写 `![窗外](/rain/window.jpg)`，提交前同时执行 `git add html/my-blog/public/rain/window.jpg`。
+
+修改或删除一条，编辑对应的时间行和正文后重新提交即可。仓库是公开的，删除页面内容不会清除 Git 历史。请不要把私密日记或草稿写进仓库。
+
 ## 修改 Featured 仓库
 
 首页 GitHub Recent focus 会显示一个 Featured 主项目和最多三个紧凑项目。修改 `html/my-blog/lib/site-config.ts` 中的仓库名即可更换主项目：

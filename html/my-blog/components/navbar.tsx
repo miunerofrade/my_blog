@@ -13,6 +13,7 @@ import { Menu, Search, X } from "lucide-react";
 const NAV_LINKS = [
   { href: "/", label: "首页", routes: ["/"] },
   { href: "/article", label: "文章", routes: ["/article", "/tags"] },
+  { href: "/rain", label: "阵雨", routes: ["/rain"] },
   { href: "/about", label: "关于", routes: ["/about"] },
 ] as const;
 
@@ -181,7 +182,7 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
         </div>
 
         <LayoutGroup id="primary-navigation">
-          <div className="relative hidden h-full flex-1 items-center justify-center gap-12 text-base font-bold tracking-widest uppercase md:flex">
+          <div className="relative hidden h-full shrink-0 items-center justify-center gap-12 text-base font-bold tracking-widest uppercase md:flex">
             {NAV_LINKS.map((link) => {
               const item = <NavbarLink key={link.href} link={link} isActive={activeNavigationHref === link.href} />;
               return link.href === "/article" && recentPosts.length > 0 && !searchOpen && !mobileOpen ? (
