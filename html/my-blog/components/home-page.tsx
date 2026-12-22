@@ -1,24 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ExternalLink } from "lucide-react";
-import {
-  CupertinoButton,
-  CupertinoSection,
-} from "@/components/cupertino";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { CupertinoSection } from "@/components/cupertino";
 import HomeWritings from "@/components/home-writings";
 import HomeRepositories from "@/components/home-repositories";
 import type { GitHubRepository } from "@/lib/github";
 import type { PostData } from "@/lib/posts";
-
-const NAME = "Miunerofrade";
-
-const NAVIGATION_ITEMS = [
-  { label: "Read My Blogs", href: "/article", external: false },
-  { label: "About Me", href: "/about", external: false },
-  { label: "Projects", href: "https://github.com/miunerofrade?tab=repositories", external: true },
-];
 
 export default function HomePage({
   repositories,
@@ -27,164 +16,59 @@ export default function HomePage({
   repositories: GitHubRepository[];
   recentPosts: PostData[];
 }) {
-  const reduceMotion = useReducedMotion();
-  const [typedLength, setTypedLength] = useState(0);
-  const [showPeriod, setShowPeriod] = useState(false);
-  const visibleLength = reduceMotion ? NAME.length : typedLength;
-  const periodVisible = Boolean(reduceMotion) || showPeriod;
-
-  useEffect(() => {
-    if (reduceMotion) return;
-
-    let characterIndex = 0;
-    let periodTimer: ReturnType<typeof setTimeout> | undefined;
-
-    const typingTimer = setInterval(() => {
-      characterIndex += 1;
-      setTypedLength(characterIndex);
-
-      if (characterIndex === NAME.length) {
-        clearInterval(typingTimer);
-        periodTimer = setTimeout(() => setShowPeriod(true), 700);
-      }
-    }, 105);
-
-    return () => {
-      clearInterval(typingTimer);
-      if (periodTimer) clearTimeout(periodTimer);
-    };
-  }, [reduceMotion]);
+  const latest = recentPosts[0];
 
   return (
-    <main className="cupertino-page">
-      <CupertinoSection className="cupertino-hero">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="cupertino-hero-content"
-        >
-          <h1
-            aria-label="Miunerofrade."
-            className="cupertino-hero-title"
-          >
-            <span className="invisible" aria-hidden="true">
-              {NAME}<span>.</span>
-            </span>
-            <span className="absolute inset-0 text-left" aria-hidden="true">
-              {NAME.slice(0, visibleLength)}
-              {!periodVisible && (
-                <motion.span
-                  className="cupertino-type-caret"
-                  animate={{ opacity: [1, 1, 0, 0] }}
-                  transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
-                />
-              )}
-              {periodVisible && (
-                <motion.span
-                  className="cupertino-period"
-                  initial={reduceMotion ? false : { opacity: 0, y: "-0.45em", scale: 0.25, rotate: -18 }}
-                  animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-                  transition={{ type: "spring", stiffness: 520, damping: 16, mass: 0.7 }}
-                >
-                  .
-                </motion.span>
-              )}
-            </span>
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: reduceMotion ? 0 : 1.65, duration: 0.5 }}
-            className="cupertino-welcome"
-          >
-            不定时悲伤
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="cupertino-actions"
-          >
-            {NAVIGATION_ITEMS.map((item, index) => (
-              <CupertinoButton
-                key={item.label}
-                href={item.href}
-                external={item.external}
-                className={index === 0 ? "cupertino-button-primary" : ""}
-              >
-                <span className="cupertino-button-content">
-                  <span>{item.label}</span>
-                  <span className="cupertino-button-arrow" aria-hidden="true">
-                    {item.external ? (
-                      <ExternalLink size={24} strokeWidth={2} />
-                    ) : (
-                      <ArrowRight size={24} strokeWidth={2} />
-                    )}
-                  </span>
-                </span>
-              </CupertinoButton>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: reduceMotion ? 0 : 1.9, duration: 0.5 }}
-          className="cupertino-direction"
-        >
-          Software Engineering · AI Applications · Notes
-        </motion.p>
-      </CupertinoSection>
-
-      <CupertinoSection className="cupertino-focus cupertino-writings">
-        <div className="cupertino-focus-content">
-          <motion.header
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.7 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="cupertino-focus-header"
-          >
-            <p className="cupertino-section-label">WRITING</p>
-            <h2 className="cupertino-focus-title">
-              Recent writings<span className="cupertino-period">.</span>
-            </h2>
-          </motion.header>
-
-          {recentPosts.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="cupertino-writing-list"
-            >
-              <HomeWritings posts={recentPosts} />
-            </motion.div>
-          )}
+    <div className="cupertino-page">
+      <CupertinoSection className="home-intro">
+        <div>
+          <h1>Miunerofrade<span className="cupertino-period">.</span></h1>
+          <p>写点代码，记点想法，不定时悲伤。</p>
+        </div>
+        <div className="home-cloud" aria-hidden="true">
+          <svg viewBox="0 0 200 132" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+            <circle cx="137" cy="40" r="28" fill="var(--cupertino-tint)" stroke="none"/>
+            <path fill="var(--cupertino-background)" d="M28 76Q14 54 44 46Q43 21 71 24Q95 -6 119 28Q153 19 153 47Q193 62 165 77Q98 82 28 76Z"/>
+            <path d="M75 51l-1 5m36-5-1 5m-24 10q6-6 13 0M48 92l-6 11m29-13-10 22m35-18-5 10m31-15-12 28m35-23-5 12"/>
+          </svg>
+          miu + nero + frade
         </div>
       </CupertinoSection>
 
-      <CupertinoSection className="cupertino-focus">
-        <div className="cupertino-focus-content">
-          <motion.header
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.7 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="cupertino-focus-header"
-          >
-            <p className="cupertino-section-label">GITHUB</p>
-            <h2 className="cupertino-focus-title">
-              Recent focus<span className="cupertino-period">.</span>
-            </h2>
-          </motion.header>
+      {latest && (
+        <CupertinoSection className="home-latest">
+          <h2>最近写下</h2>
+          {recentPosts.length === 1 ? (
+            <Link className="home-entry" href={`/article/${latest.slug}`}>
+              <div>
+                <h3>{latest.title}</h3>
+                <time dateTime={latest.date}>{latest.date.replaceAll("-", ".")}</time>
+                {latest.readTime && <span>　·　{latest.readTime.replace(" min read", " 分钟")}</span>}
+              </div>
+              <ArrowRight aria-hidden="true" size={32} />
+            </Link>
+          ) : (
+            <HomeWritings posts={recentPosts} />
+          )}
+        </CupertinoSection>
+      )}
 
-          {repositories.length > 0 && (
+      {repositories.length > 0 && (
+        <CupertinoSection className="cupertino-focus">
+          <div className="cupertino-focus-content">
+            <motion.header
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.7 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="cupertino-focus-header"
+            >
+              <p className="cupertino-section-label">GITHUB</p>
+              <h2 className="cupertino-focus-title">
+                Recent focus<span className="cupertino-period">.</span>
+              </h2>
+            </motion.header>
+
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -197,9 +81,9 @@ export default function HomePage({
             >
               <HomeRepositories repositories={repositories} />
             </motion.div>
-          )}
-        </div>
-      </CupertinoSection>
-    </main>
+          </div>
+        </CupertinoSection>
+      )}
+    </div>
   );
 }

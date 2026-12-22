@@ -13,7 +13,6 @@ const NAV_LINKS = [
   { href: "/", label: "首页", routes: ["/"] },
   { href: "/article", label: "文章", routes: ["/article", "/tags"] },
   { href: "/about", label: "关于", routes: ["/about"] },
-  { href: "/links", label: "友链", routes: ["/links"] },
 ] as const;
 
 type NavigationLink = (typeof NAV_LINKS)[number];
@@ -207,8 +206,8 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
       <div className="mobile-navbar-shell w-full max-w-[1080px] h-full flex items-center justify-between">
 
         <div className="flex-1 flex justify-start min-w-0">
-          <Link href="/" onClick={() => setMobileOpen(false)} className="text-xl font-semibold tracking-normal text-foreground">
-            Miunerofrade
+          <Link href="/" aria-label="Miunerofrade 首页" onClick={() => setMobileOpen(false)} className="font-playfair text-2xl font-bold text-foreground">
+            M<span className="text-terracotta">.</span>
           </Link>
         </div>
 
