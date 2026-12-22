@@ -79,7 +79,7 @@ code {
 
 @theme {
   --color-ink: #1d1d1f;
-  --color-pampas: #f8f8f7;
+  --color-pampas: #faf8f2;
 
   --color-background: var(--bg-color);
   --color-foreground: var(--text-color);
@@ -305,17 +305,22 @@ code {
 }
 
 body {
-  background: var(--bg-color);
+  background-color: var(--bg-color);
   color: var(--text-color);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.5;
 }
 
+body:has(.page-intro) {
+  background-image: url("/paper.svg?v=4");
+}
+
+.dark body:has(.page-intro) { background-blend-mode: screen; }
+
 /* Homepage Cupertino trial. Scoped so secondary pages keep their current design. */
 .cupertino-page {
   --cupertino-tint: var(--color-terracotta);
-  --cupertino-background: var(--bg-color);
   --cupertino-surface: rgb(255 255 255 / 68%);
   --cupertino-surface-solid: var(--surface-color);
   --cupertino-label: var(--text-color);
@@ -325,12 +330,10 @@ body {
   min-width: 0;
   overflow-x: clip;
   color: var(--cupertino-label);
-  background: var(--cupertino-background);
   font-family: var(--font-sans);
 }
 
 .dark .cupertino-page {
-  --cupertino-background: var(--bg-color);
   --cupertino-surface: rgb(33 37 43 / 76%);
   --cupertino-surface-solid: var(--surface-color);
   --cupertino-label: var(--text-color);
@@ -376,9 +379,7 @@ body {
   transform: rotate(-6deg);
 }
 
-.page-cloud svg {
-  width: 100%;
-}
+.page-cloud .rain-cloud { margin-bottom: -0.75rem; }
 
 .home-latest {
   border-top: 1px solid var(--cupertino-separator);

@@ -17,7 +17,7 @@ export default function HomePage({
 }) {
   return (
     <div className="cupertino-page">
-      <PageIntro title="Miunerofrade" subtitle="写点代码，记点想法，不定时悲伤。" />
+      <PageIntro title="Miunerofrade" subtitle="不定时悲伤" />
 
       {recentPosts.length > 0 && (
         <CupertinoSection className="home-latest">
