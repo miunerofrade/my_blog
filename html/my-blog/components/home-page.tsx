@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { CupertinoSection } from "@/components/cupertino";
+import PageIntro from "@/components/page-intro";
 import HomeWritings from "@/components/home-writings";
 import HomeRepositories from "@/components/home-repositories";
 import type { GitHubRepository } from "@/lib/github";
@@ -20,20 +21,7 @@ export default function HomePage({
 
   return (
     <div className="cupertino-page">
-      <CupertinoSection className="home-intro">
-        <div>
-          <h1>Miunerofrade<span className="cupertino-period">.</span></h1>
-          <p>写点代码，记点想法，不定时悲伤。</p>
-        </div>
-        <div className="home-cloud" aria-hidden="true">
-          <svg viewBox="0 0 200 132" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-            <circle cx="137" cy="40" r="28" fill="var(--cupertino-tint)" stroke="none"/>
-            <path fill="var(--cupertino-background)" d="M28 76Q14 54 44 46Q43 21 71 24Q95 -6 119 28Q153 19 153 47Q193 62 165 77Q98 82 28 76Z"/>
-            <path d="M75 51l-1 5m36-5-1 5m-24 10q6-6 13 0M48 92l-6 11m29-13-10 22m35-18-5 10m31-15-12 28m35-23-5 12"/>
-          </svg>
-          miu + nero + frade
-        </div>
-      </CupertinoSection>
+      <PageIntro title="Miunerofrade" subtitle="写点代码，记点想法，不定时悲伤。" />
 
       {latest && (
         <CupertinoSection className="home-latest">

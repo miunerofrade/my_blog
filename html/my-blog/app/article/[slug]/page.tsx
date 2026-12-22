@@ -82,7 +82,7 @@ export default async function PostPage({
                   <Link
                     key={tag}
                     href={`/tags/${tag}`}
-                    className="inline-flex h-8 items-center rounded-full border border-border text-xs leading-[18px] text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+                    className="inline-flex h-8 items-center rounded-[var(--radius-button)] border border-border text-xs leading-[18px] text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
                     style={{ paddingInline: "0.75rem" }}
                   >
                     {tag}
@@ -166,7 +166,7 @@ export default async function PostPage({
                 ))}
               </div>
               <Link href="/article"
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-bold uppercase leading-[22px] tracking-widest text-accent transition-colors duration-200 hover:bg-surface-hover"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] text-sm font-bold uppercase leading-[22px] tracking-widest text-accent transition-colors duration-200 hover:bg-surface-hover"
                 style={{ marginTop: '1rem' }}>
                 查看全部 <ArrowRight aria-hidden="true" className="inline-block" size={24} strokeWidth={2} />
               </Link>

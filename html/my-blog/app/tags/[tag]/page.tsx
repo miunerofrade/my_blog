@@ -28,7 +28,7 @@ export default async function TagPage({
         <header style={{ marginTop: '6vh', marginBottom: '4vh' }}>
           <Link
             href="/article"
-            className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-xs font-bold uppercase leading-[18px] tracking-widest text-muted transition-colors hover:bg-surface-hover hover:text-accent"
+            className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] px-2! text-xs font-bold uppercase leading-[18px] tracking-widest text-muted transition-colors hover:bg-surface-hover hover:text-accent"
           >
             <ArrowLeft aria-hidden="true" className="inline-block" size={24} strokeWidth={2} /> 所有文章
           </Link>

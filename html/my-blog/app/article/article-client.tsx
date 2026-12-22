@@ -249,7 +249,7 @@ export default function ArticleClient({ initialData = [] }: Props) {
               <a
                 key={group.year}
                 href={`#year-${group.year}`}
-                className="inline-flex min-h-11 items-center rounded-lg text-sm font-bold leading-[22px] tracking-widest text-muted transition-colors hover:bg-surface-hover hover:text-accent"
+                className="inline-flex min-h-11 items-center rounded-[var(--radius-button)] text-sm font-bold leading-[22px] tracking-widest text-muted transition-colors hover:bg-surface-hover hover:text-accent"
               >
                 {group.year}
               </a>

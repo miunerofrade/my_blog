@@ -18,7 +18,7 @@ export default function NavButton({
     cursor-pointer
     inline-flex items-center justify-center shrink-0 whitespace-nowrap
     h-12 w-auto min-w-[240px]
-    rounded-xl border-2 px-12
+    rounded-[var(--radius-button)] border-2 px-12
     text-base md:text-lg leading-6 md:leading-7 tracking-widest uppercase font-black
     transition-all duration-300 ease-out
     ${isPrimary

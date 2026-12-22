@@ -375,7 +375,7 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
                 </span>
                 <Link
                   href="/article"
-                  className="inline-flex min-h-11 items-center rounded-lg text-xs font-bold leading-[18px] tracking-widest text-accent transition-colors hover:bg-surface-hover"
+                  className="inline-flex min-h-11 items-center rounded-[var(--radius-button)] text-xs font-bold leading-[18px] tracking-widest text-accent transition-colors hover:bg-surface-hover"
                 >
                   <span className="inline-flex items-center gap-2">
                     查看全部文章 <ArrowRight aria-hidden="true" size={24} strokeWidth={2} />
