@@ -7,7 +7,8 @@ import ThemeToggle from "./theme-toggle";
 import CommandMenu, { type SearchPostEntry } from "./command-menu";
 import IconButton from "./icon-button";
 import type { PostData } from "@/lib/posts";
-import { ArrowRight, Menu, Search, X } from "lucide-react";
+import ArticleDropdown, { RecentArticles } from "./article-dropdown";
+import { Menu, Search, X } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "/", label: "首页", routes: ["/"] },
@@ -36,55 +37,38 @@ interface NavbarProps {
 function NavbarLink({
   link,
   isActive,
-  onNavigate,
-  onArticleEnter,
-  onArticleLeave,
 }: {
   link: NavigationLink;
   isActive: boolean;
-  onNavigate: () => void;
-  onArticleEnter: () => void;
-  onArticleLeave: () => void;
 }) {
-  const isArticle = link.href === "/article";
-
   return (
-    <div
-      onMouseEnter={isArticle ? onArticleEnter : undefined}
-      onMouseLeave={isArticle ? onArticleLeave : undefined}
+    <Link
+      href={link.href}
+      aria-current={isActive ? "page" : undefined}
+      className={`relative block py-1 transition-colors duration-300 ${
+        isActive
+          ? "text-accent"
+          : "text-foreground hover:text-accent"
+      }`}
     >
-      <Link
-        href={link.href}
-        onClick={onNavigate}
-        aria-current={isActive ? "page" : undefined}
-        className={`relative block py-1 transition-colors duration-300 ${
-          isActive
-            ? "text-accent"
-            : "text-foreground hover:text-accent"
-        }`}
-      >
-        {link.label}
-        {isActive && (
-          <motion.span
-            layoutId="primary-navigation-indicator"
-            className="absolute bottom-[-1px] left-0 right-0 h-[2px] rounded-full bg-accent"
-            transition={{ type: "spring", stiffness: 500, damping: 38, mass: 0.7 }}
-          />
-        )}
-      </Link>
-    </div>
+      {link.label}
+      {isActive && (
+        <motion.span
+          layoutId="primary-navigation-indicator"
+          className="absolute bottom-[-1px] left-0 right-0 h-[2px] rounded-full bg-accent"
+          transition={{ type: "spring", stiffness: 500, damping: 38, mass: 0.7 }}
+        />
+      )}
+    </Link>
   );
 }
 
 export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const enterTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const leaveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const activeNavigationHref = getActiveNavigationHref(pathname);
   const [mobileHeadings, setMobileHeadings] = useState<MobileHeading[]>([]);
   const [activeMobileHeading, setActiveMobileHeading] = useState("");
@@ -154,13 +138,6 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    return () => {
-      clearTimeout(enterTimer.current);
-      clearTimeout(leaveTimer.current);
-    };
-  }, []);
-
-  useEffect(() => {
     if (!mobileOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -174,17 +151,6 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
     };
   }, [mobileOpen]);
 
-  const handleArticleEnter = () => {
-    clearTimeout(leaveTimer.current);
-    if (recentPosts.length === 0 || searchOpen) return;
-    enterTimer.current = setTimeout(() => setMegaOpen(true), 250);
-  };
-
-  const handleArticleLeave = () => {
-    clearTimeout(enterTimer.current);
-    leaveTimer.current = setTimeout(() => setMegaOpen(false), 200);
-  };
-
   return (
     <motion.nav
       initial={false}
@@ -194,14 +160,8 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
         w-full h-14 flex justify-center sticky top-0 z-[100]
         border-b border-foreground/10
         transition-all duration-300 ease-out
-        ${megaOpen
-          ? "bg-background"
-          : isScrolled
-            ? "bg-background/70 backdrop-blur-md"
-            : "bg-transparent"
-        }
+        ${isScrolled && !mobileOpen ? "bg-background/70 backdrop-blur-md" : "bg-transparent"}
       `}
-      style={megaOpen ? { backgroundColor: 'var(--background, var(--bg-color))' } : {}}
     >
       <div className="mobile-navbar-shell w-full max-w-[1080px] h-full flex items-center justify-between">
 
@@ -213,16 +173,12 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
 
         <LayoutGroup id="primary-navigation">
           <div className="relative hidden h-full flex-1 items-center justify-center gap-12 text-base font-bold tracking-widest uppercase md:flex">
-            {NAV_LINKS.map((link) => (
-              <NavbarLink
-                key={link.href}
-                link={link}
-                isActive={activeNavigationHref === link.href}
-                onNavigate={() => setMegaOpen(false)}
-                onArticleEnter={handleArticleEnter}
-                onArticleLeave={handleArticleLeave}
-              />
-            ))}
+            {NAV_LINKS.map((link) => {
+              const item = <NavbarLink key={link.href} link={link} isActive={activeNavigationHref === link.href} />;
+              return link.href === "/article" && recentPosts.length > 0 && !searchOpen && !mobileOpen ? (
+                <ArticleDropdown key={`articles-${pathname}`} posts={recentPosts}>{item}</ArticleDropdown>
+              ) : item;
+            })}
           </div>
         </LayoutGroup>
 
@@ -233,7 +189,6 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
             aria-expanded={searchOpen}
             onClick={() => {
               setSearchOpen((open) => !open);
-              setMegaOpen(false);
               setMobileOpen(false);
             }}
           >
@@ -247,7 +202,6 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
             aria-controls="mobile-navigation"
             onClick={() => {
               setMobileOpen((open) => !open);
-              setMegaOpen(false);
               setSearchOpen(false);
             }}
           >
@@ -262,7 +216,6 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
         onOpenChange={(open) => {
           setSearchOpen(open);
           if (open) {
-            setMegaOpen(false);
             setMobileOpen(false);
           }
         }}
@@ -323,6 +276,9 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
                 );
               })}
               </nav>
+              {visibleMobileHeadings.length === 0 && recentPosts.length > 0 && (
+                <RecentArticles posts={recentPosts} onNavigate={() => setMobileOpen(false)} />
+              )}
               {visibleMobileHeadings.length > 0 && (
                 <section className="mobile-drawer-toc" aria-label="文章目录">
                   <p className="mobile-drawer-toc-title">本页目录</p>
@@ -342,65 +298,6 @@ export default function Navbar({ recentPosts = [], searchPosts }: NavbarProps) {
                 </section>
               )}
             </motion.aside>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {megaOpen && recentPosts.length > 0 && (
-          <motion.div
-            initial={{ clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ clipPath: 'inset(0 0 0 0)' }}
-            exit={{ clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] as const }}
-            className="absolute top-full left-0 hidden w-full justify-center border-b border-foreground/10 z-[60] shadow-sm overflow-hidden bg-background md:flex"
-            style={{ backgroundColor: 'var(--background, var(--bg-color))' }}
-            onMouseEnter={() => {
-              clearTimeout(leaveTimer.current);
-              clearTimeout(enterTimer.current);
-              setMegaOpen(true);
-            }}
-            onMouseLeave={handleArticleLeave}
-          >
-            <motion.div
-              className="w-full max-w-[1080px] px-6 flex flex-row"
-              style={{ gap: '4rem', paddingTop: '3rem', paddingBottom: '3rem' }}
-              initial={{ y: 10, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.3, delay: 0.15, ease: "easeOut" }}
-            >
-              <div style={{ width: '200px', flexShrink: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                <span className="text-xs font-black uppercase leading-[18px] tracking-widest text-muted">
-                  LATEST ARTICLES
-                </span>
-                <Link
-                  href="/article"
-                  className="inline-flex min-h-11 items-center rounded-[var(--radius-button)] text-xs font-bold leading-[18px] tracking-widest text-accent transition-colors hover:bg-surface-hover"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    查看全部文章 <ArrowRight aria-hidden="true" size={24} strokeWidth={2} />
-                  </span>
-                </Link>
-              </div>
-
-              <div style={{ flexGrow: 1, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '3rem' }}>
-                {recentPosts.slice(0, 3).map((post) => (
-                  <Link
-                    key={post.slug}
-                    href={`/article/${post.slug}`}
-                    className="group"
-                    style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
-                  >
-                    <span className="border-b border-border pb-2 text-xs font-medium leading-[18px] text-muted">
-                      {post.date}
-                    </span>
-                    <h3 className="line-clamp-2 text-sm font-bold leading-[22px] text-foreground transition-colors group-hover:text-accent">
-                      {post.title}
-                    </h3>
-                  </Link>
-                ))}
-              </div>
-            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
